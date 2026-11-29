@@ -4,10 +4,6 @@ import { execSync } from "child_process";
 import { readFileSync } from "fs";
 import path from "path";
 
-// Typescript 4 will support it natively
-type Await<T> = T extends PromiseLike<infer U> ? U : T;
-type Commits = Await<ReturnType<Octokit["rest"]["repos"]["compareCommits"]>>["data"]["commits"];
-
 function getPackageInfo(tag: string, packageName: string) {
   let packageInfo: string;
   try {
@@ -55,28 +51,18 @@ function getCompareLink(packageName: string, previousTag: string, newTag: string
   return diffLink;
 }
 
-async function getCommitAndLabels(
+export async function getCommitAndLabels(
   octokit: Octokit,
   owner: string,
   repo: string,
   previousTag: string,
   newTag: string
 ): Promise<{ prByLabels: any; commits: any[] }> {
-  let commits: Commits = [];
-  let more = true;
-  let page = 0;
-  while (more) {
-    const compare = await octokit.rest.repos.compareCommitsWithBasehead({
-      owner,
-      repo,
-      basehead: previousTag + "..." + newTag,
-      per_page: 200,
-      page,
-    });
-    commits = commits.concat(compare.data.commits);
-    more = compare.data.commits.length == 200;
-    page++;
-  }
+  const commits = await octokit.paginate(
+    octokit.rest.repos.compareCommitsWithBasehead,
+    { owner, repo, basehead: `${previousTag}...${newTag}`, per_page: 100 },
+    ({ data }) => data.commits
+  );
 
   // Determine commits to exclude
   // - commits reverted in the same range
@@ -382,4 +368,6 @@ ${moduleLinks.map((modules) => `${capitalize(modules.name)}: ${modules.link}`).j
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}
