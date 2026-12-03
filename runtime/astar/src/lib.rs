@@ -72,7 +72,9 @@ use sp_runtime::{
         AccountIdConversion, AccountIdLookup, BlakeTwo256, Block as BlockT, ConvertInto,
         DispatchInfoOf, Dispatchable, OpaqueKeys, PostDispatchInfoOf, UniqueSaturatedInto,
     },
-    transaction_validity::{TransactionSource, TransactionValidity, TransactionValidityError},
+    transaction_validity::{
+        InvalidTransaction, TransactionSource, TransactionValidity, TransactionValidityError,
+    },
     ApplyExtrinsicResult, FixedPointNumber, Perbill, Permill, Perquintill,
 };
 use xcm::{
@@ -1663,6 +1665,10 @@ impl fp_self_contained::SelfContainedCall for RuntimeCall {
 
     fn check_self_contained(&self) -> Option<Result<Self::SignedInfo, TransactionValidityError>> {
         match self {
+            // EIP-7702 is disabled, reject it in the pool and in blocks.
+            RuntimeCall::Ethereum(pallet_ethereum::Call::transact {
+                transaction: pallet_ethereum::Transaction::EIP7702(_),
+            }) => Some(Err(InvalidTransaction::Call.into())),
             RuntimeCall::Ethereum(call) => call.check_self_contained(),
             _ => None,
         }

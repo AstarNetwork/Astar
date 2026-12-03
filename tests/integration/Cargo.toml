@@ -18,7 +18,9 @@ parity-scale-codec = { workspace = true }
 sha3 = { workspace = true }
 
 # frontier
+ethereum = { workspace = true, features = ["with-scale"] }
 fp-evm = { workspace = true }
+pallet-ethereum = { workspace = true }
 pallet-evm = { workspace = true }
 
 # polkadot-sdk dependencies
@@ -66,10 +68,8 @@ shibuya-runtime = { workspace = true, optional = true }
 shiden-runtime = { workspace = true, optional = true }
 
 # evm-tracing tests
-ethereum = { workspace = true, features = ["with-scale"], optional = true }
 fp-rpc = { workspace = true, optional = true }
 moonbeam-rpc-primitives-debug = { workspace = true, optional = true }
-pallet-ethereum = { workspace = true, optional = true }
 
 [features]
 default = ["std"]
@@ -79,7 +79,7 @@ std = [
 	"shiden-runtime/std",
 	"astar-primitives/std",
 	"pallet-collective-proxy/std",
-	"ethereum?/std",
+	"ethereum/std",
 	"fp-evm/std",
 	"fp-rpc?/std",
 	"frame-support/std",
@@ -97,7 +97,7 @@ std = [
 	"pallet-democracy/std",
 	"pallet-timestamp/std",
 	"pallet-dapp-staking/std",
-	"pallet-ethereum?/std",
+	"pallet-ethereum/std",
 	"pallet-evm/std",
 	"pallet-evm-precompile-assets-erc20/std",
 	"pallet-evm-precompile-dispatch/std",
@@ -131,8 +131,6 @@ evm-tracing = [
 	"shibuya-runtime?/evm-tracing",
 	"shiden-runtime?/evm-tracing",
 	"astar-runtime?/evm-tracing",
-	"ethereum",
-	"pallet-ethereum",
 	"moonbeam-rpc-primitives-debug",
 	"fp-rpc",
 ]
