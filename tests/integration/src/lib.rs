@@ -36,6 +36,9 @@ mod dispatch_precompile_filter;
 mod dapp_staking;
 
 #[cfg(any(feature = "shibuya", feature = "shiden", feature = "astar"))]
+mod evm_origin;
+
+#[cfg(any(feature = "shibuya", feature = "shiden", feature = "astar"))]
 mod evm_tracing;
 
 #[cfg(any(feature = "shibuya", feature = "astar"))]
