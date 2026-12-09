@@ -80,13 +80,17 @@ fn filter_accepts_whitelisted_calls() {
         let stake_call = RuntimeCall::DappStaking(DappStakingCall::Call::claim_staker_rewards {});
         assert!(WhitelistedCalls::contains(&stake_call));
 
-        // Pallet::Assets transfer call works
-        let transfer_call = RuntimeCall::Assets(pallet_assets::Call::transfer {
-            id: Compact(0),
-            target: MultiAddress::Address20(H160::repeat_byte(0x01).into()),
-            amount: 100,
-        });
-        assert!(WhitelistedCalls::contains(&transfer_call));
+        #[cfg(not(feature = "shiden"))]
+        {
+            assert!(WhitelistedCalls::contains(&RuntimeCall::Democracy(
+                pallet_democracy::Call::remove_vote { index: 0 }
+            )));
+            assert!(WhitelistedCalls::contains(&RuntimeCall::Democracy(
+                pallet_democracy::Call::unlock {
+                    target: MultiAddress::Id(ALICE)
+                }
+            )));
+        }
     });
 }
 
@@ -100,11 +104,17 @@ fn filter_rejects_non_whitelisted_calls() {
         });
         assert!(!WhitelistedCalls::contains(&transfer_call));
 
-        // Only `transfer` call from pallet assets work
-        // Other random call from Pallet Assets doesn't work
-        let thaw_asset_call =
-            RuntimeCall::Assets(pallet_assets::Call::thaw_asset { id: Compact(0) });
-        assert!(!WhitelistedCalls::contains(&thaw_asset_call));
+        let assets_transfer = RuntimeCall::Assets(pallet_assets::Call::transfer {
+            id: Compact(0),
+            target: MultiAddress::Address20(H160::repeat_byte(0x01).into()),
+            amount: 100,
+        });
+        assert!(!WhitelistedCalls::contains(&assets_transfer));
+
+        #[cfg(not(feature = "shiden"))]
+        assert!(!WhitelistedCalls::contains(&RuntimeCall::Democracy(
+            pallet_democracy::Call::undelegate {}
+        )));
     })
 }
 
@@ -113,13 +123,8 @@ fn filter_accepts_whitelisted_batch_all_calls() {
     ExtBuilder::default().build().execute_with(|| {
         let inner_call1 = RuntimeCall::DappStaking(DappStakingCall::Call::claim_staker_rewards {});
         let inner_call2 = RuntimeCall::DappStaking(DappStakingCall::Call::claim_staker_rewards {});
-        let transfer_call = RuntimeCall::Assets(pallet_assets::Call::transfer {
-            id: Compact(0),
-            target: MultiAddress::Address20(H160::repeat_byte(0x01).into()),
-            amount: 100,
-        });
         let call = RuntimeCall::Utility(UtilityCall::batch_all {
-            calls: vec![inner_call1, inner_call2, transfer_call],
+            calls: vec![inner_call1, inner_call2],
         });
         assert!(WhitelistedCalls::contains(&call));
     });

@@ -33,6 +33,9 @@ mod assets;
 mod dispatch_precompile_filter;
 
 #[cfg(any(feature = "shibuya", feature = "shiden", feature = "astar"))]
+mod disabled_precompiles;
+
+#[cfg(any(feature = "shibuya", feature = "shiden", feature = "astar"))]
 mod dapp_staking;
 
 #[cfg(any(feature = "shibuya", feature = "shiden", feature = "astar"))]

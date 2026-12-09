@@ -934,6 +934,7 @@ dependencies = [
  "pallet-treasury 37.0.0",
  "pallet-xc-asset-config",
  "parity-scale-codec",
+ "precompile-utils",
  "scale-info",
  "sp-arithmetic",
  "sp-core",
@@ -996,13 +997,8 @@ dependencies = [
  "pallet-evm-precompile-bn128",
  "pallet-evm-precompile-dapp-staking",
  "pallet-evm-precompile-dispatch",
- "pallet-evm-precompile-dispatch-lockdrop",
- "pallet-evm-precompile-ed25519",
  "pallet-evm-precompile-modexp",
- "pallet-evm-precompile-sha3fips",
  "pallet-evm-precompile-simple",
- "pallet-evm-precompile-sr25519",
- "pallet-evm-precompile-substrate-ecdsa",
  "pallet-evm-precompile-xcm",
  "pallet-identity",
  "pallet-inflation",
@@ -9396,32 +9392,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "pallet-evm-precompile-ed25519"
-version = "2.0.0-dev"
-source = "git+https://github.com/AstarNetwork/frontier?branch=stable2603#f8b2a645ee8fa7e6b43a8290a8440781ce20fef2"
-dependencies = [
- "ed25519-dalek",
- "fp-evm",
-]
-
-[[package]]
 name = "pallet-evm-precompile-modexp"
 version = "2.0.0-dev"
 source = "git+https://github.com/AstarNetwork/frontier?branch=stable2603#f8b2a645ee8fa7e6b43a8290a8440781ce20fef2"
 dependencies = [
  "fp-evm",
  "num",
-]
-
-[[package]]
-name = "pallet-evm-precompile-sha3fips"
-version = "2.0.0-dev"
-source = "git+https://github.com/AstarNetwork/frontier?branch=stable2603#f8b2a645ee8fa7e6b43a8290a8440781ce20fef2"
-dependencies = [
- "fp-evm",
- "frame-support",
- "pallet-evm",
- "tiny-keccak",
 ]
 
 [[package]]
@@ -15251,13 +15227,8 @@ dependencies = [
  "pallet-evm-precompile-bn128",
  "pallet-evm-precompile-dapp-staking",
  "pallet-evm-precompile-dispatch",
- "pallet-evm-precompile-dispatch-lockdrop",
- "pallet-evm-precompile-ed25519",
  "pallet-evm-precompile-modexp",
- "pallet-evm-precompile-sha3fips",
  "pallet-evm-precompile-simple",
- "pallet-evm-precompile-sr25519",
- "pallet-evm-precompile-substrate-ecdsa",
  "pallet-evm-precompile-xcm",
  "pallet-identity",
  "pallet-inflation",
@@ -15362,13 +15333,8 @@ dependencies = [
  "pallet-evm-precompile-bn128",
  "pallet-evm-precompile-dapp-staking",
  "pallet-evm-precompile-dispatch",
- "pallet-evm-precompile-dispatch-lockdrop",
- "pallet-evm-precompile-ed25519",
  "pallet-evm-precompile-modexp",
- "pallet-evm-precompile-sha3fips",
  "pallet-evm-precompile-simple",
- "pallet-evm-precompile-sr25519",
- "pallet-evm-precompile-substrate-ecdsa",
  "pallet-evm-precompile-xcm",
  "pallet-identity",
  "pallet-inflation",
