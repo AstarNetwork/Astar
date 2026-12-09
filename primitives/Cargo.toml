@@ -47,8 +47,8 @@ pallet-evm = { workspace = true }
 # Astar pallets & dependencies
 pallet-evm-precompile-assets-erc20 = { workspace = true }
 pallet-evm-precompile-dispatch = { workspace = true }
-precompile-utils = { workspace = true }
 pallet-xc-asset-config = { workspace = true }
+precompile-utils = { workspace = true }
 
 [dev-dependencies]
 once_cell = { workspace = true }
