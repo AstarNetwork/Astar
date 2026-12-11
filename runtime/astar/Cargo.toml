@@ -60,9 +60,7 @@ pallet-evm = { workspace = true }
 pallet-evm-precompile-blake2 = { workspace = true }
 pallet-evm-precompile-bn128 = { workspace = true }
 pallet-evm-precompile-dispatch = { workspace = true }
-pallet-evm-precompile-ed25519 = { workspace = true }
 pallet-evm-precompile-modexp = { workspace = true }
-pallet-evm-precompile-sha3fips = { workspace = true }
 pallet-evm-precompile-simple = { workspace = true }
 pallet-identity = { workspace = true }
 pallet-membership = { workspace = true }
@@ -121,9 +119,6 @@ pallet-collective-proxy = { workspace = true }
 pallet-dapp-staking = { workspace = true }
 pallet-evm-precompile-assets-erc20 = { workspace = true }
 pallet-evm-precompile-dapp-staking = { workspace = true }
-pallet-evm-precompile-dispatch-lockdrop = { workspace = true }
-pallet-evm-precompile-sr25519 = { workspace = true }
-pallet-evm-precompile-substrate-ecdsa = { workspace = true }
 pallet-evm-precompile-xcm = { workspace = true }
 pallet-inflation = { workspace = true }
 pallet-xc-asset-config = { workspace = true }
@@ -187,14 +182,9 @@ std = [
 	"pallet-evm-precompile-blake2/std",
 	"pallet-evm-precompile-bn128/std",
 	"pallet-evm-precompile-dapp-staking/std",
-	"pallet-evm-precompile-dispatch-lockdrop/std",
 	"pallet-evm-precompile-dispatch/std",
-	"pallet-evm-precompile-ed25519/std",
 	"pallet-evm-precompile-modexp/std",
-	"pallet-evm-precompile-sha3fips/std",
 	"pallet-evm-precompile-simple/std",
-	"pallet-evm-precompile-sr25519/std",
-	"pallet-evm-precompile-substrate-ecdsa/std",
 	"pallet-evm-precompile-xcm/std",
 	"pallet-evm/std",
 	"pallet-identity/std",
