@@ -56,7 +56,9 @@ impl Contains<RuntimeCall> for WhitelistedCalls {
             RuntimeCall::DappStaking(_) => true,
             // Lets EVM voters free locked funds
             RuntimeCall::Democracy(
-                pallet_democracy::Call::remove_vote { .. } | pallet_democracy::Call::unlock { .. },
+                pallet_democracy::Call::remove_vote { .. }
+                | pallet_democracy::Call::undelegate { .. }
+                | pallet_democracy::Call::unlock { .. },
             ) => true,
             _ => false,
         }

@@ -106,14 +106,12 @@ rlp = "0.6.1"
 tracing = "0.1.37"
 similar-asserts = { version = "1.1.0" }
 assert_matches = "1.5.0"
-libsecp256k1 = { version = "0.7.0", default-features = false }
 impl-trait-for-tuples = "0.2.3"
 slices = "0.2.0"
 derive_more = { version = "0.99" }
 proc-macro2 = "1.0"
 quote = "1.0"
 syn = { version = "2.0.87" }
-ethers = { version = "2.0.9", default-features = false }
 docify = { version = "0.2.9" }
 
 # Substrate
@@ -223,11 +221,8 @@ pallet-evm = { git = "https://github.com/AstarNetwork/frontier", branch = "stabl
 pallet-evm-precompile-blake2 = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-precompile-bn128 = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-precompile-dispatch = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
-pallet-evm-precompile-ed25519 = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-precompile-modexp = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
-pallet-evm-precompile-sha3fips = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-precompile-simple = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
-pallet-base-fee = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-chain-id = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 fp-evm = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 fp-ethereum = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
@@ -310,11 +305,8 @@ dapp-staking-runtime-api = { path = "./pallets/dapp-staking/rpc/runtime-api", de
 astar-primitives = { path = "./primitives", default-features = false }
 
 pallet-evm-precompile-assets-erc20 = { path = "./precompiles/assets-erc20", default-features = false }
-pallet-evm-precompile-sr25519 = { path = "./precompiles/sr25519", default-features = false }
-pallet-evm-precompile-substrate-ecdsa = { path = "./precompiles/substrate-ecdsa", default-features = false }
 pallet-evm-precompile-xcm = { path = "./precompiles/xcm", default-features = false }
 pallet-evm-precompile-dapp-staking = { path = "./precompiles/dapp-staking", default-features = false }
-pallet-evm-precompile-dispatch-lockdrop = { path = "./precompiles/dispatch-lockdrop", default-features = false }
 
 shibuya-runtime = { path = "./runtime/shibuya", default-features = false }
 shiden-runtime = { path = "./runtime/shiden", default-features = false }

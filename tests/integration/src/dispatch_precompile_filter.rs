@@ -86,6 +86,9 @@ fn filter_accepts_whitelisted_calls() {
                 pallet_democracy::Call::remove_vote { index: 0 }
             )));
             assert!(WhitelistedCalls::contains(&RuntimeCall::Democracy(
+                pallet_democracy::Call::undelegate {}
+            )));
+            assert!(WhitelistedCalls::contains(&RuntimeCall::Democracy(
                 pallet_democracy::Call::unlock {
                     target: MultiAddress::Id(ALICE)
                 }
@@ -113,7 +116,11 @@ fn filter_rejects_non_whitelisted_calls() {
 
         #[cfg(not(feature = "shiden"))]
         assert!(!WhitelistedCalls::contains(&RuntimeCall::Democracy(
-            pallet_democracy::Call::undelegate {}
+            pallet_democracy::Call::delegate {
+                to: MultiAddress::Id(BOB),
+                conviction: pallet_democracy::Conviction::None,
+                balance: 100,
+            }
         )));
     })
 }
