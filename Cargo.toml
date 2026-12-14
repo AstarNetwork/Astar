@@ -227,7 +227,6 @@ pallet-evm-precompile-ed25519 = { git = "https://github.com/AstarNetwork/frontie
 pallet-evm-precompile-modexp = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-precompile-sha3fips = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-precompile-simple = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
-pallet-base-fee = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 pallet-evm-chain-id = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 fp-evm = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
 fp-ethereum = { git = "https://github.com/AstarNetwork/frontier", branch = "stable2603", default-features = false }
