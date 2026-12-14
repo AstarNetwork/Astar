@@ -12,45 +12,11 @@ env:
   RELEASE_TAG: ${{ github.ref_name }}
   SUBWASM_VERSION: 0.16.1
 jobs:
-  checks-and-tests:
-    # Just to ensure this runs AFTER the tracing runtimes are built, for the sake of generating a release faster
-    needs: evm-tracing-runtimes
-    runs-on: [self-hosted, Linux, X64]
-    steps:
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet
-          sudo rm -rf /usr/local/lib/android
-          sudo rm -rf /opt/ghc
-          sudo rm -rf "/usr/local/share/boost"
-          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
-          df -h
-
-      - name: Checkout the source code
-        uses: actions/checkout@v5
-        with:
-          submodules: true
-
-      - name: Install deps
-        run: sudo apt -y install protobuf-compiler
-
-      - name: Install & display rust toolchain
-        run: rustup show
-
-      - name: Check targets are installed correctly
-        run: rustup target list --installed
-
-      - name: Install cargo-nextest
-        run: curl -LsSf https://get.nexte.st/latest/linux | tar zxf - -C ${CARGO_HOME:-~/.cargo}/bin
-
-      - name: Check all features compilation
-        run: cargo check --features try-runtime,runtime-benchmarks --locked
-
-      - name: Run all tests
-        run: make test-all
-
   evm-tracing-runtimes:
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chain: ["astar", "shiden", "shibuya"]
     steps:
       - name: Checkout the source code
         uses: actions/checkout@v5
@@ -66,29 +32,18 @@ jobs:
       - name: Check targets are installed correctly
         run: rustup target list --installed
 
-      - name: Build optimized runtimes with evm tracing
-        run: cargo build --profile production --locked --features on-chain-release-build,evm-tracing -p astar-runtime -p shiden-runtime -p shibuya-runtime
+      - name: Build optimized ${{ matrix.chain }} runtime with evm tracing
+        run: cargo build --profile production --locked --features on-chain-release-build,evm-tracing -p ${{ matrix.chain }}-runtime
 
-      - name: rename evm tracing runtimes
+      - name: Rename evm tracing runtime
         run: |
-          mv target/production/wbuild/astar-runtime/astar_runtime.compact.compressed.wasm target/production/wbuild/astar-runtime/astar_evm_tracing_runtime.compact.compressed.wasm
-          mv target/production/wbuild/shiden-runtime/shiden_runtime.compact.compressed.wasm target/production/wbuild/shiden-runtime/shiden_evm_tracing_runtime.compact.compressed.wasm
-          mv target/production/wbuild/shibuya-runtime/shibuya_runtime.compact.compressed.wasm target/production/wbuild/shibuya-runtime/shibuya_evm_tracing_runtime.compact.compressed.wasm
+          cd target/production/wbuild/${{ matrix.chain }}-runtime
+          mv ${{ matrix.chain }}_runtime.compact.compressed.wasm ${{ matrix.chain }}_evm_tracing_runtime.compact.compressed.wasm
 
       - uses: actions/upload-artifact@v7
         with:
-          name: astar-evm-tracing-runtime
-          path: target/production/wbuild/astar-runtime/astar_evm_tracing_runtime.compact.compressed.wasm
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: shiden-evm-tracing-runtime
-          path: target/production/wbuild/shiden-runtime/shiden_evm_tracing_runtime.compact.compressed.wasm
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: shibuya-evm-tracing-runtime
-          path: target/production/wbuild/shibuya-runtime/shibuya_evm_tracing_runtime.compact.compressed.wasm
+          name: ${{ matrix.chain }}-evm-tracing-runtime
+          path: target/production/wbuild/${{ matrix.chain }}-runtime/${{ matrix.chain }}_evm_tracing_runtime.compact.compressed.wasm
 
   srtool:
     runs-on: ubuntu-latest

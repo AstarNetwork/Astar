@@ -5,11 +5,17 @@ on:
     - '**'
     tags-ignore:
     - v[0-9]+.[0-9]+.[0-9]+*
-    - runtime-[0-9]+*
+    paths-ignore:
+    - 'tests/e2e/**'
+    - '*.md'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+env:
+  # sccache cannot cache incremental crates
+  CARGO_INCREMENTAL: 0
 
 jobs:
   compile-and-check:
