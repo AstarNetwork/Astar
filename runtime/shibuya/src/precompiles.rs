@@ -106,7 +106,7 @@ pub type ShibuyaPrecompilesSetAt<R, C> = (
             CallableByPrecompile,
         ),
     >,
-    // Skipping 20485 to make sure all network have consistent precompiles address
+    PrecompileAt<AddressU64<20485>, XvmDisabled, DisabledPrecompileChecks>,
     // Skipping 20486 - UnifiedAccountsPrecompile previously
     PrecompileAt<AddressU64<20487>, DispatchLockdropDisabled, DisabledPrecompileChecks>,
 );

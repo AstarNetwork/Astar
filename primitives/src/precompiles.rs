@@ -72,5 +72,6 @@ pub type ECRecoverPublicKeyDisabled = DisabledPrecompile;
 pub type Ed25519VerifyDisabled = DisabledPrecompile;
 pub type Sr25519Disabled = DisabledPrecompile;
 pub type SubstrateEcdsaDisabled = DisabledPrecompile;
+pub type XvmDisabled = DisabledPrecompile;
 pub type BatchDisabled = DisabledPrecompile;
 pub type DispatchLockdropDisabled = DisabledPrecompile;

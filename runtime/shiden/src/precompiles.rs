@@ -100,8 +100,8 @@ pub type ShidenPrecompilesSetAt<R, C> = (
             CallableByPrecompile,
         ),
     >,
-    // Skipping 20485 and 20486 to make sure all network have consistent
-    // precompiles address
+    PrecompileAt<AddressU64<20485>, XvmDisabled, DisabledPrecompileChecks>,
+    // Skipping 20486 to make sure all network have consistent precompiles address
     PrecompileAt<AddressU64<20487>, DispatchLockdropDisabled, DisabledPrecompileChecks>,
 );
 

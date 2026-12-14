@@ -107,7 +107,7 @@ pub type AstarPrecompilesSetAt<R, C> = (
             CallableByPrecompile,
         ),
     >,
-    // Skipping 20485 to make sure all network have consistent precompiles address
+    PrecompileAt<AddressU64<20485>, XvmDisabled, DisabledPrecompileChecks>,
     PrecompileAt<AddressU64<20486>, BatchDisabled, DisabledPrecompileChecks>,
     PrecompileAt<AddressU64<20487>, DispatchLockdropDisabled, DisabledPrecompileChecks>,
 );
