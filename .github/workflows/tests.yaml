@@ -5,11 +5,17 @@ on:
     - '**'
     tags-ignore:
     - v[0-9]+.[0-9]+.[0-9]+*
-    - runtime-[0-9]+*
+    paths-ignore:
+    - 'tests/e2e/**'
+    - '*.md'
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+env:
+  # sccache cannot cache incremental crates
+  CARGO_INCREMENTAL: 0
 
 jobs:
   tests:
@@ -19,7 +25,13 @@ jobs:
       uses: actions/checkout@v5
 
     - name: Install deps
-      run: sudo apt -y install protobuf-compiler
+      run: |
+        sudo apt -y install protobuf-compiler
+        if ! command -v sccache; then
+            cargo install sccache --locked
+        fi
+        echo "RUSTC_WRAPPER=sccache" >> $GITHUB_ENV
+        echo "SCCACHE_CACHE_SIZE=100G" >> $GITHUB_ENV
 
     - name: Install & display rust toolchain
       run: rustup show
