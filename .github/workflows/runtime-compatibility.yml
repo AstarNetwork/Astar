@@ -171,31 +171,33 @@ jobs:
           echo "spec_version=${SPEC_VERSION}" >> $GITHUB_OUTPUT
 
       - name: Checkout runtime source at matching specVersion
+        id: runtime-src
         if: matrix.chain == 'astar'
         run: |
           git clone --depth 1 \
             --branch "runtime-${{ steps.fetch-spec-version.outputs.spec_version }}" \
             https://github.com/AstarNetwork/Astar.git runtime-src
+          echo "commit=$(git -C runtime-src rev-parse HEAD)" >> $GITHUB_OUTPUT
+
+      - name: Restore sudo build
+        id: sudo-cache
+        if: matrix.chain == 'astar'
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            runtime-src/target/release/astar-collator
+            runtime-src/target/release/wbuild/astar-runtime/astar_runtime.compact.compressed.wasm
+          key: astar-sudo-bin-${{ steps.runtime-src.outputs.commit }}
 
       - name: Install Rust toolchain
-        if: matrix.chain == 'astar'
+        if: matrix.chain == 'astar' && steps.sudo-cache.outputs.cache-hit != 'true'
         run: |
           cd runtime-src
           rustup show
           rustup target add wasm32-unknown-unknown
 
-      - name: Cache Rust build artifacts
-        if: matrix.chain == 'astar'
-        uses: actions/cache@v5
-        with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            runtime-src/target
-          key: astar-sudo-build-${{ steps.fetch-spec-version.outputs.spec_version }}
-
       - name: Install build dependencies
-        if: matrix.chain == 'astar'
+        if: matrix.chain == 'astar' && steps.sudo-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y protobuf-compiler clang libclang-dev llvm
@@ -203,10 +205,20 @@ jobs:
           llvm-config --version
 
       - name: Build astar-runtime (sudo feature)
-        if: matrix.chain == 'astar'
+        if: matrix.chain == 'astar' && steps.sudo-cache.outputs.cache-hit != 'true'
         working-directory: runtime-src
         run: |
           cargo build --release --locked -p astar-collator --features astar-sudo
+
+      # Saved before the test runs, so a failed test can be retried without rebuilding.
+      - name: Save sudo build
+        if: matrix.chain == 'astar' && steps.sudo-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            runtime-src/target/release/astar-collator
+            runtime-src/target/release/wbuild/astar-runtime/astar_runtime.compact.compressed.wasm
+          key: ${{ steps.sudo-cache.outputs.cache-primary-key }}
 
       - name: Generate spec from matching runtime, patch sudo key and WASM
         if: matrix.chain == 'astar'
