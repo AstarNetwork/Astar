@@ -74,4 +74,5 @@ pub type Sr25519Disabled = DisabledPrecompile;
 pub type SubstrateEcdsaDisabled = DisabledPrecompile;
 pub type XvmDisabled = DisabledPrecompile;
 pub type BatchDisabled = DisabledPrecompile;
+pub type UnifiedAccountsDisabled = DisabledPrecompile;
 pub type DispatchLockdropDisabled = DisabledPrecompile;

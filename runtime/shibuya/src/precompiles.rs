@@ -107,7 +107,7 @@ pub type ShibuyaPrecompilesSetAt<R, C> = (
         ),
     >,
     PrecompileAt<AddressU64<20485>, XvmDisabled, DisabledPrecompileChecks>,
-    // Skipping 20486 - UnifiedAccountsPrecompile previously
+    PrecompileAt<AddressU64<20486>, UnifiedAccountsDisabled, DisabledPrecompileChecks>,
     PrecompileAt<AddressU64<20487>, DispatchLockdropDisabled, DisabledPrecompileChecks>,
 );
 
