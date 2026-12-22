@@ -25,7 +25,7 @@ use sp_core::U256;
 #[test]
 fn disabled_precompiles_revert() {
     new_test_ext().execute_with(|| {
-        let disabled = [0x400, 0x402, 0x403, 0x5002, 0x5003, 0x5005, 0x5006, 0x5007];
+        let disabled = [0x400, 0x402, 0x403, 0x5002, 0x5003, 0x5005, 0x5006];
         for address in disabled.map(H160::from_low_u64_be) {
             assert!(matches!(
                 PrecompilesValue::get().is_precompile(address, u64::MAX),

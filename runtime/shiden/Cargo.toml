@@ -112,6 +112,7 @@ pallet-collator-selection = { workspace = true }
 pallet-dapp-staking = { workspace = true }
 pallet-evm-precompile-assets-erc20 = { workspace = true }
 pallet-evm-precompile-dapp-staking = { workspace = true }
+pallet-evm-precompile-dispatch-lockdrop = { workspace = true }
 pallet-evm-precompile-xcm = { workspace = true }
 pallet-inflation = { workspace = true }
 pallet-xc-asset-config = { workspace = true }
@@ -167,6 +168,7 @@ std = [
 	"pallet-evm-precompile-bn128/std",
 	"sp-genesis-builder/std",
 	"pallet-evm-precompile-dispatch/std",
+	"pallet-evm-precompile-dispatch-lockdrop/std",
 	"pallet-evm-precompile-modexp/std",
 	"xcm-runtime-apis/std",
 	"pallet-dapp-staking/std",

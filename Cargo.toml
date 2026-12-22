@@ -106,12 +106,14 @@ rlp = "0.6.1"
 tracing = "0.1.37"
 similar-asserts = { version = "1.1.0" }
 assert_matches = "1.5.0"
+libsecp256k1 = { version = "0.7.0", default-features = false }
 impl-trait-for-tuples = "0.2.3"
 slices = "0.2.0"
 derive_more = { version = "0.99" }
 proc-macro2 = "1.0"
 quote = "1.0"
 syn = { version = "2.0.87" }
+ethers = { version = "2.0.9", default-features = false }
 docify = { version = "0.2.9" }
 
 # Substrate
@@ -307,6 +309,7 @@ astar-primitives = { path = "./primitives", default-features = false }
 pallet-evm-precompile-assets-erc20 = { path = "./precompiles/assets-erc20", default-features = false }
 pallet-evm-precompile-xcm = { path = "./precompiles/xcm", default-features = false }
 pallet-evm-precompile-dapp-staking = { path = "./precompiles/dapp-staking", default-features = false }
+pallet-evm-precompile-dispatch-lockdrop = { path = "./precompiles/dispatch-lockdrop", default-features = false }
 
 shibuya-runtime = { path = "./runtime/shibuya", default-features = false }
 shiden-runtime = { path = "./runtime/shiden", default-features = false }
