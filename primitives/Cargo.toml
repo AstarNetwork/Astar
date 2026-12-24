@@ -48,6 +48,7 @@ pallet-evm = { workspace = true }
 pallet-evm-precompile-assets-erc20 = { workspace = true }
 pallet-evm-precompile-dispatch = { workspace = true }
 pallet-xc-asset-config = { workspace = true }
+precompile-utils = { workspace = true }
 
 [dev-dependencies]
 once_cell = { workspace = true }
@@ -79,6 +80,7 @@ std = [
 	"pallet-evm/std",
 	"pallet-evm-precompile-assets-erc20/std",
 	"pallet-evm-precompile-dispatch/std",
+	"precompile-utils/std",
 	"sp-arithmetic/std",
 	"pallet-balances?/std",
 	"frame-benchmarking?/std",

@@ -18,8 +18,8 @@
 
 //! The Astar Network EVM precompiles. This can be compiled with ``#[no_std]`, ready for Wasm.
 
-use crate::{Runtime, RuntimeCall};
-use astar_primitives::precompiles::DispatchFilterValidate;
+use crate::RuntimeCall;
+use astar_primitives::precompiles::*;
 use frame_support::traits::ConstU32;
 use frame_support::{parameter_types, traits::Contains};
 use pallet_evm_precompile_assets_erc20::Erc20AssetsPrecompileSet;
@@ -28,12 +28,8 @@ use pallet_evm_precompile_bn128::{Bn128Add, Bn128Mul, Bn128Pairing};
 use pallet_evm_precompile_dapp_staking::DappStakingV3Precompile;
 use pallet_evm_precompile_dispatch::Dispatch;
 use pallet_evm_precompile_dispatch_lockdrop::DispatchLockdrop;
-use pallet_evm_precompile_ed25519::Ed25519Verify;
 use pallet_evm_precompile_modexp::Modexp;
-use pallet_evm_precompile_sha3fips::Sha3FIPS256;
-use pallet_evm_precompile_simple::{ECRecover, ECRecoverPublicKey, Identity, Ripemd160, Sha256};
-use pallet_evm_precompile_sr25519::Sr25519Precompile;
-use pallet_evm_precompile_substrate_ecdsa::SubstrateEcdsaPrecompile;
+use pallet_evm_precompile_simple::{ECRecover, Identity, Ripemd160, Sha256};
 use pallet_evm_precompile_xcm::XcmPrecompile;
 use precompile_utils::precompile_set::*;
 use sp_std::fmt::Debug;
@@ -60,12 +56,12 @@ impl Contains<RuntimeCall> for WhitelistedCalls {
                 calls.iter().all(|call| WhitelistedCalls::contains(call))
             }
             RuntimeCall::DappStaking(_) => true,
-            RuntimeCall::Assets(pallet_assets::Call::transfer { .. }) => true,
-            // Governance related calls
-            RuntimeCall::Democracy(_)
-            | RuntimeCall::Treasury(_)
-            | RuntimeCall::CommunityTreasury(_)
-            | RuntimeCall::Preimage(_) => true,
+            // Lets EVM voters free locked funds
+            RuntimeCall::Democracy(
+                pallet_democracy::Call::remove_vote { .. }
+                | pallet_democracy::Call::undelegate { .. }
+                | pallet_democracy::Call::unlock { .. },
+            ) => true,
             _ => false,
         }
     }
@@ -107,35 +103,23 @@ pub type ShibuyaPrecompilesSetAt<R, C> = (
     PrecompileAt<AddressU64<8>, Bn128Pairing, EthereumPrecompilesChecks>,
     PrecompileAt<AddressU64<9>, Blake2F, EthereumPrecompilesChecks>,
     // Non-Astar specific nor Ethereum precompiles :
-    PrecompileAt<
-        AddressU64<1024>,
-        Sha3FIPS256<Runtime, ()>,
-        (CallableByContract, CallableByPrecompile),
-    >,
+    PrecompileAt<AddressU64<1024>, Sha3FIPS256Disabled, DisabledPrecompileChecks>,
     PrecompileAt<
         AddressU64<1025>,
         Dispatch<R, DispatchFilterValidate<RuntimeCall, WhitelistedCalls>>,
         // Not callable from smart contract nor precompiles, only EOA accounts
         (),
     >,
-    PrecompileAt<AddressU64<1026>, ECRecoverPublicKey, (CallableByContract, CallableByPrecompile)>,
-    PrecompileAt<AddressU64<1027>, Ed25519Verify, (CallableByContract, CallableByPrecompile)>,
+    PrecompileAt<AddressU64<1026>, ECRecoverPublicKeyDisabled, DisabledPrecompileChecks>,
+    PrecompileAt<AddressU64<1027>, Ed25519VerifyDisabled, DisabledPrecompileChecks>,
     // Astar specific precompiles:
     PrecompileAt<
         AddressU64<20481>,
         DappStakingV3Precompile<R>,
         (CallableByContract, CallableByPrecompile),
     >,
-    PrecompileAt<
-        AddressU64<20482>,
-        Sr25519Precompile<R>,
-        (CallableByContract, CallableByPrecompile),
-    >,
-    PrecompileAt<
-        AddressU64<20483>,
-        SubstrateEcdsaPrecompile<R>,
-        (CallableByContract, CallableByPrecompile),
-    >,
+    PrecompileAt<AddressU64<20482>, Sr25519Disabled, DisabledPrecompileChecks>,
+    PrecompileAt<AddressU64<20483>, SubstrateEcdsaDisabled, DisabledPrecompileChecks>,
     PrecompileAt<
         AddressU64<20484>,
         XcmPrecompile<R, C>,
@@ -145,8 +129,8 @@ pub type ShibuyaPrecompilesSetAt<R, C> = (
             CallableByPrecompile,
         ),
     >,
-    // Skipping 20485 to make sure all network have consistent precompiles address
-    // Skipping 20486 - UnifiedAccountsPrecompile previously
+    PrecompileAt<AddressU64<20485>, XvmDisabled, DisabledPrecompileChecks>,
+    PrecompileAt<AddressU64<20486>, UnifiedAccountsDisabled, DisabledPrecompileChecks>,
     PrecompileAt<
         AddressU64<20487>,
         DispatchLockdrop<

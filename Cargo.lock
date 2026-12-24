@@ -934,6 +934,7 @@ dependencies = [
  "pallet-treasury 37.0.0",
  "pallet-xc-asset-config",
  "parity-scale-codec",
+ "precompile-utils",
  "scale-info",
  "sp-arithmetic",
  "sp-core",
@@ -997,12 +998,8 @@ dependencies = [
  "pallet-evm-precompile-dapp-staking",
  "pallet-evm-precompile-dispatch",
  "pallet-evm-precompile-dispatch-lockdrop",
- "pallet-evm-precompile-ed25519",
  "pallet-evm-precompile-modexp",
- "pallet-evm-precompile-sha3fips",
  "pallet-evm-precompile-simple",
- "pallet-evm-precompile-sr25519",
- "pallet-evm-precompile-substrate-ecdsa",
  "pallet-evm-precompile-xcm",
  "pallet-identity",
  "pallet-inflation",
@@ -9396,32 +9393,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "pallet-evm-precompile-ed25519"
-version = "2.0.0-dev"
-source = "git+https://github.com/AstarNetwork/frontier?branch=stable2603#1e8daa632ece84451d281460a9c9305bb5934108"
-dependencies = [
- "ed25519-dalek",
- "fp-evm",
-]
-
-[[package]]
 name = "pallet-evm-precompile-modexp"
 version = "2.0.0-dev"
 source = "git+https://github.com/AstarNetwork/frontier?branch=stable2603#1e8daa632ece84451d281460a9c9305bb5934108"
 dependencies = [
  "fp-evm",
  "num",
-]
-
-[[package]]
-name = "pallet-evm-precompile-sha3fips"
-version = "2.0.0-dev"
-source = "git+https://github.com/AstarNetwork/frontier?branch=stable2603#1e8daa632ece84451d281460a9c9305bb5934108"
-dependencies = [
- "fp-evm",
- "frame-support",
- "pallet-evm",
- "tiny-keccak",
 ]
 
 [[package]]
@@ -9432,55 +9409,6 @@ dependencies = [
  "fp-evm",
  "ripemd",
  "sp-io",
-]
-
-[[package]]
-name = "pallet-evm-precompile-sr25519"
-version = "1.2.1"
-dependencies = [
- "derive_more 0.99.20",
- "fp-evm",
- "frame-support",
- "frame-system",
- "hex-literal",
- "log",
- "num_enum",
- "pallet-balances",
- "pallet-evm",
- "pallet-timestamp",
- "parity-scale-codec",
- "precompile-utils",
- "scale-info",
- "serde",
- "sp-core",
- "sp-io",
- "sp-runtime",
- "sp-std",
-]
-
-[[package]]
-name = "pallet-evm-precompile-substrate-ecdsa"
-version = "1.2.2"
-dependencies = [
- "assert_matches",
- "derive_more 0.99.20",
- "fp-evm",
- "frame-support",
- "frame-system",
- "hex-literal",
- "log",
- "num_enum",
- "pallet-balances",
- "pallet-evm",
- "pallet-timestamp",
- "parity-scale-codec",
- "precompile-utils",
- "scale-info",
- "serde",
- "sp-core",
- "sp-io",
- "sp-runtime",
- "sp-std",
 ]
 
 [[package]]
@@ -15252,12 +15180,8 @@ dependencies = [
  "pallet-evm-precompile-dapp-staking",
  "pallet-evm-precompile-dispatch",
  "pallet-evm-precompile-dispatch-lockdrop",
- "pallet-evm-precompile-ed25519",
  "pallet-evm-precompile-modexp",
- "pallet-evm-precompile-sha3fips",
  "pallet-evm-precompile-simple",
- "pallet-evm-precompile-sr25519",
- "pallet-evm-precompile-substrate-ecdsa",
  "pallet-evm-precompile-xcm",
  "pallet-identity",
  "pallet-inflation",
@@ -15363,12 +15287,8 @@ dependencies = [
  "pallet-evm-precompile-dapp-staking",
  "pallet-evm-precompile-dispatch",
  "pallet-evm-precompile-dispatch-lockdrop",
- "pallet-evm-precompile-ed25519",
  "pallet-evm-precompile-modexp",
- "pallet-evm-precompile-sha3fips",
  "pallet-evm-precompile-simple",
- "pallet-evm-precompile-sr25519",
- "pallet-evm-precompile-substrate-ecdsa",
  "pallet-evm-precompile-xcm",
  "pallet-identity",
  "pallet-inflation",
